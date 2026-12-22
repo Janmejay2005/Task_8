@@ -1,0 +1,15 @@
+# Backup Demo Video Script (~3 to 4 Minutes)
+
+Record with **OBS Studio** (free, no watermark), **Windows Clipchamp** (built-in), or **Loom** (free tier). Keep microphone clear and screen zoomed to `110%–125%`.
+
+> **Before hitting Record:** Open tabs in order — `index.html`, Google Form + Sheet + test inbox, `ask-hr.html`, `dashboard.html`, and a local free-tier LLM tab for the prompt demo. Ensure **dummy data only** is visible (no personal emails/tabs).
+
+| Time | Screen / Action | What to Say |
+| :---: | :--- | :--- |
+| **0:00–0:20** | Slide 1 (`slides.html`) | "Hi, this is **HireSmart** for TalentBridge Technologies — a fictional employer. It's a fair, privacy-respecting hiring prototype built with free tools and dummy data only." |
+| **0:20–0:55** | Careers Page (`index.html`), resize to mobile width briefly, open **Java Developer JD** modal, scroll to Benefits `[placeholders]`, 6 Hiring Steps, FAQ accordion. | "Candidates start on this mobile-friendly Careers Page. Every role clearly separates **must-have skills** scored 0–5 from nice-to-have skills not scored initially. Unconfirmed benefits and salaries stay `[placeholder]`—we never invent facts." |
+| **0:55–1:30** | Click **Apply Now** → show Google Form (dummy name `Demo Candidate 99`, test email, role, must-have checkboxes). Point out NO photo, age, gender, marital status, or origin. Submit! | "Our Google Form is strictly skills-based—zero photo, age, gender, marital status, or origin fields. Let's submit a dummy application now." |
+| **1:30–1:55** | Switch to Google Sheet (show new `TB-2026-XXXX` Candidate ID, ISO timestamp, `1 - Applied`), then show auto-acknowledgement email in test inbox. | "On submit, Apps Script writes a unique Candidate ID, timestamp, and sends an automatic acknowledgement email—with zero scores shared." |
+| **1:55–2:40** | Switch to Ask HR (`ask-hr.html`). Click **"Hiring steps"** (normal reply + `knowledge.md` citation). Click **"Score request"** (refuses + hand-over). Type *"I want to report harassment"* (hand-over script + human contact). Click **"Talk to a person"** button. | "Ask HR answers strictly from `knowledge.md`. When asked for scores or a sensitive topic like harassment, it immediately uses the hand-over script, names a human contact, and never gives medical, legal, or financial advice. Users can also click **Talk to a person** anytime." |
+| **2:40–3:20** | Switch to Hiring Dashboard (`dashboard.html`). Filter by Role, point at KPIs, Hiring Funnel, Time-to-Hire, Hand-overs by Topic (show live increment!), and click one dummy candidate row to open the must-have checklist. | "HR sees 25 dummy candidates, funnel conversion, time-to-hire, and hand-over counts by topic without storing private message text. Scores are 0–5 must-have skills only—marked clearly as **advice only; a human decides**." |
+| **3:20–3:50** | Show Prompt Demo (safe vs sensitive prompt grounded in `knowledge.md`). Close on Slide 14. | "Finally, here's how the same grounding rules work with a free-tier LLM—zero hallucinations, zero invented salaries, mandatory hand-over. That's HireSmart. Thank you!" |

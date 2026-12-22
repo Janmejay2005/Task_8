@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HireSmart Slide Deck (14 Slides) — TalentBridge Technologies</title>
+  <style>
+    :root {
+      --bg: #0f1f33;
+      --slide-bg: #ffffff;
+      --ink: #0f1f33;
+      --muted: #4b5d73;
+      --primary: #0b6e6e;
+      --primary-soft: #e6f4f4;
+      --accent: #d97706;
+      --accent-soft: #fff7ed;
+      --border: #d9e2ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .topbar {
+      width: 100%;
+      max-width: 1020px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #cbd5e1;
+      font-size: 0.86rem;
+      margin-bottom: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .topbar a { color: #7ee8e8; text-decoration: none; font-weight: 600; }
+    .deck-frame {
+      width: 100%;
+      max-width: 1020px;
+      aspect-ratio: 16 / 9;
+      min-height: 460px;
+      background: var(--slide-bg);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      padding: clamp(22px, 4vw, 52px);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    .deck-frame::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, var(--primary), #159895, var(--accent));
+    }
+    .slide { display: none; flex: 1; flex-direction: column; justify-content: center; }
+    .slide.active { display: flex; }
+    .slide.title-slide {
+      background: radial-gradient(circle at 88% 18%, rgba(11,110,110,0.12), transparent 45%);
+    }
+    .kicker {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    h1 { font-size: clamp(1.9rem, 4.2vw, 3rem); margin: 0 0 12px; line-height: 1.12; }
+    h2 { font-size: clamp(1.4rem, 3vw, 2.15rem); margin: 0 0 16px; line-height: 1.2; }
+    p.sub { font-size: clamp(1rem, 1.8vw, 1.2rem); color: var(--muted); margin: 0 0 18px; max-width: 60ch; }
+    ul { margin: 0; padding-left: 22px; display: grid; gap: 10px; font-size: clamp(0.95rem, 1.55vw, 1.1rem); color: #1f2f44; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .box {
+      background: #f6f8fb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .box h3 { margin: 0 0 6px; font-size: 1rem; color: var(--primary); }
+    .box p, .box li { font-size: 0.9rem; color: var(--muted); margin: 0; }
+    .box.warn { background: var(--accent-soft); border-color: #fdba74; }
+    .box.warn h3 { color: #9a3412; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .pill {
+      background: var(--primary-soft);
+      color: #084f4f;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .slide-foot {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid #edf2f7;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .controls {
+      width: 100%;
+      max-width: 1020px;
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background: #1e3a5f;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: #0b6e6e; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .notes-box {
+      width: 100%;
+      max-width: 1020px;
+      margin-top: 10px;
+      background: rgba(255,255,255,0.08);
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.86rem;
+      display: none;
+    }
+    .notes-box.open { display: block; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .topbar, .controls, .notes-box { display: none !important; }
+      .deck-frame { box-shadow: none; border-radius: 0; max-width: 100%; min-height: auto; aspect-ratio: auto; padding: 0; }
+      .slide { display: flex !important; page-break-after: always; min-height: 92vh; padding: 40px; border-bottom: 1px solid #eee; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div><strong>HireSmart Slide Deck</strong> · TalentBridge Technologies (14 Slides)</div>
+    <div style="display:flex; gap:14px;">
+      <a href="index.html">Careers</a>
+      <a href="ask-hr.html">Ask HR</a>
+      <a href="dashboard.html">Dashboard</a>
+    </div>
+  </div>
+
+  <main class="deck-frame" id="deck">
+    <!-- Slide 1 -->
+    <section class="slide title-slide active" data-note="Introduce TalentBridge Technologies (fictional), HireSmart prototype, dummy data only, and free tools only.">
+      <div class="kicker">Task 8 · Prototype Presentation</div>
+      <h1>HireSmart: Fair, Privacy-Respecting Hiring &amp; HR Assistant</h1>
+      <p class="sub">A skills-first, zero-cost hiring prototype for <strong>TalentBridge Technologies</strong> (fictional employer · dummy data only).</p>
+      <div class="pill-row">
+        <span class="pill">Java Developer (Fresher)</span>
+        <span class="pill">QA Engineer (Entry Level)</span>
+        <span class="pill">Business Analyst (Fresher)</span>
+        <span class="pill">Hybrid Work Model</span>
+      </div>
+      <div class="slide-foot"><span>TalentBridge Technologies · HireSmart</span><span>Slide 1 / 14</span></div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide" data-note="Highlight the three core problems freshers and HR teams face.">
+      <div class="kicker">The Problem</div>
+      <h2>Why Entry-Level Hiring Needs a Reset</h2>
+      <div class="grid-3">
+        <div class="box"><h3>1. Unclear Candidate Experience</h3><p>Freshers struggle to find must-have skills, hiring steps, and honest answers without waiting on email.</p></div>
+        <div class="box"><h3>2. Bias Risk in Screening</h3><p>Photos, age, gender, marital status, and origin fields invite unfair bias and inconsistent reviews.</p></div>
+        <div class="box"><h3>3. Overloaded HR Inbox</h3><p>Recruiters repeat basic FAQ answers while sensitive issues still need fast, careful human hand-over.</p></div>
+      </div>
+      <div class="slide-foot"><span>Problem Statement</span><span>Slide 2 / 14</span></div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide" data-note="Summarize our 5 non-negotiable rules applied to every screen and script.">
+      <div class="kicker">Design Rules</div>
+      <h2>Five Non-Negotiable Guardrails</h2>
+      <ul>
+        <li><strong>Dummy data only:</strong> No real names, phones, emails, or personal documents anywhere.</li>
+        <li><strong>Never invent facts:</strong> Every unconfirmed detail appears as a clear <code>[placeholder]</code>.</li>
+        <li><strong>Fairness by default:</strong> No photo, age, gender, marital status, or origin fields. Must-have skills only (0–5, advice only).</li>
+        <li><strong>Safe Ask HR:</strong> Answers only from <code>knowledge.md</code>. Mandatory hand-over for sensitive topics. Zero scores shared.</li>
+        <li><strong>Free tools only:</strong> HTML/CSS/JS, Google Forms/Sheets/Apps Script, GitHub Pages, local keyword matcher.</li>
+      </ul>
+      <div class="slide-foot"><span>Core Rules</span><span>Slide 3 / 14</span></div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide" data-note="Show how knowledge.md powers every part of the prototype at $0 cost.">
+      <div class="kicker">Solution Overview</div>
+      <h2>One Source of Truth, Four Connected Views</h2>
+      <div class="grid-2">
+        <div class="box"><h3>Single Source: <code>knowledge.md</code></h3><p>Contains 3 role JDs, 6 hiring steps, 40-Q FAQ draft, contact placeholders, hand-over scripts, and 1-page HR AI usage guidelines.</p></div>
+        <div class="box"><h3>Free Stack ($0 Hosting)</h3><p>GitHub Pages static HTML/CSS/JS + Google Forms, Google Sheets, and Apps Script for automated intake and confirmation emails.</p></div>
+        <div class="box"><h3>Candidate Experience</h3><p>Mobile-friendly Careers Page + instant Ask HR assistant with always-visible <strong>Talk to a person</strong> button.</p></div>
+        <div class="box"><h3>HR Visibility</h3><p>Hiring Dashboard tracks funnel, time-to-hire, hand-overs by topic, and must-have match advice (0–5) for 25 dummy candidates.</p></div>
+      </div>
+      <div class="slide-foot"><span>Architecture</span><span>Slide 4 / 14</span></div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide" data-note="Walk through all 3 hybrid entry-level roles and the distinction between must-have and nice-to-have.">
+      <div class="kicker">Open Roles</div>
+      <h2>Three Hybrid Roles — Skills First</h2>
+      <div class="grid-3">
+        <div class="box"><h3>Java Developer (Fresher)</h3><p><strong>Must-have (0–5):</strong> Core Java, SQL, Git, problem solving, communication.<br><br><em>Nice-to-have not scored initially.</em></p></div>
+        <div class="box"><h3>QA Engineer (Entry Level)</h3><p><strong>Must-have (0–5):</strong> Testing basics, bug reports, SDLC/STLC, attention to detail, communication.<br><br><em>Nice-to-have not scored initially.</em></p></div>
+        <div class="box"><h3>Business Analyst (Fresher)</h3><p><strong>Must-have (0–5):</strong> Requirements, spreadsheets, process mapping, analysis, communication.<br><br><em>Nice-to-have not scored initially.</em></p></div>
+      </div>
+      <div class="slide-foot"><span>Roles &amp; Scoring Scope</span><span>Slide 5 / 14</span></div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide" data-note="Emphasize 2 interviewers with a shared scoring guide and human decision meeting.">
+      <div class="kicker">Hiring Process</div>
+      <h2>Structured 6-Step Candidate Journey</h2>
+      <div class="grid-3">
+        <div class="box"><h3>1. Apply</h3><p>Skills-based Google Form. Auto-email with Candidate ID &amp; timestamp.</p></div>
+        <div class="box"><h3>2. Resume Screening</h3><p>Structured review of <strong>must-have skills only</strong> (0–5, advice only).</p></div>
+        <div class="box"><h3>3. Skills Assessment</h3><p>Role-specific practical exercise. Private human accommodations.</p></div>
+        <div class="box"><h3>4. Structured Interview</h3><p><strong>2 interviewers</strong> using a shared scoring guide.</p></div>
+        <div class="box"><h3>5. Decision Meeting</h3><p>Human hiring panel makes the final decision together.</p></div>
+        <div class="box"><h3>6. Offer &amp; Feedback</h3><p>Written offer terms &amp; feedback (<code>[feedback policy placeholder]</code>).</p></div>
+      </div>
+      <div class="slide-foot"><span>Hiring Steps 1–6</span><span>Slide 6 / 14</span></div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide" data-note="Demo highlight: open index.html on mobile view during the live demo.">
+      <div class="kicker">Step 2 · Careers Page</div>
+      <h2>Mobile-Friendly Careers Page (<code>index.html</code>)</h2>
+      <ul>
+        <li>3 clean role cards with expandable <strong>Full JD modals</strong> (responsibilities, must-have vs nice-to-have).</li>
+        <li>Benefits section marked clearly as <strong>unconfirmed <code>[placeholders]</code></strong>.</li>
+        <li>6-step hiring process, timeline placeholders, and fairness/privacy promise.</li>
+        <li>Interactive <strong>FAQ accordion</strong> grounded in <code>knowledge.md</code>.</li>
+        <li><strong>Apply Now</strong> button connects straight to the Google Form (safe setup notice while URL is a placeholder).</li>
+      </ul>
+      <div class="slide-foot"><span>Careers Page</span><span>Slide 7 / 14</span></div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide" data-note="Explain how Apps Script generates sequential Candidate IDs and avoids double-processing.">
+      <div class="kicker">Step 3 · Application Automation</div>
+      <h2>Bias-Free Intake + Auto-Acknowledgement</h2>
+      <div class="grid-2">
+        <div class="box"><h3>Google Form (11 Questions)</h3><p>Collects dummy name, email, role, hybrid check, role must-have skills, project summary, and consent. <strong>Zero</strong> photo, age, gender, marital status, or origin fields.</p></div>
+        <div class="box"><h3>Apps Script (<code>automation/Code.gs</code>)</h3><p>Triggered <code>On form submit</code>: generates unique <strong>Candidate ID</strong> (<code>TB-2026-0001</code>), writes ISO timestamp &amp; step, and sends confirmation email with zero scores.</p></div>
+      </div>
+      <div class="slide-foot"><span>Form, Sheet &amp; Apps Script</span><span>Slide 8 / 14</span></div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide" data-note="Explain why we chose a deterministic rule/keyword matcher over exposing a public LLM API key.">
+      <div class="kicker">Step 4 · Ask HR Assistant</div>
+      <h2>Grounded Ask HR Chat (<code>ask-hr.html</code>)</h2>
+      <ul>
+        <li>Powered by an <strong>in-browser rule/keyword matcher</strong> — 100% free, zero API key risk, zero hallucination.</li>
+        <li>Every normal reply cites its exact <code>knowledge.md</code> section.</li>
+        <li>Always-visible <strong>Talk to a person</strong> button opens the Human Contact Directory.</li>
+        <li>Hand-over metrics save <strong>topic counts only</strong> — private message text is never stored.</li>
+        <li>Includes <strong>10 test questions</strong> (5 normal, 5 sensitive) + 4 edge cases in <code>tests/ask-hr-tests.md</code>.</li>
+      </ul>
+      <div class="slide-foot"><span>Ask HR Design</span><span>Slide 9 / 14</span></div>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide" data-note="Emphasize no medical, legal, or financial advice and immediate urgent crisis escalation.">
+      <div class="kicker">Safety &amp; Hand-Over</div>
+      <h2>Mandatory Human Hand-Over Rules</h2>
+      <div class="grid-2">
+        <div class="box warn"><h3>Immediate Hand-Over Topics</h3><p>Complaints · Harassment · Health / Accommodations · Pay Disputes · Legal / Visas · Data Rights · Discipline · <strong>Crisis / Safety (urgent script)</strong> · Score Requests · Unknown Questions.</p></div>
+        <div class="box"><h3>What Ask HR Never Does</h3><p>Never gives medical, legal, or financial advice. Never shares candidate scores. Never invents salaries, benefits, or dates. Never collects extra sensitive details in chat.</p></div>
+      </div>
+      <div class="slide-foot"><span>Human Hand-Over Framework</span><span>Slide 10 / 14</span></div>
+    </section>
+
+    <!-- Slide 11 -->
+    <section class="slide" data-note="Point out the prominent amber advice-only banner on dashboard.html.">
+      <div class="kicker">Step 5 · Hiring Dashboard</div>
+      <h2>Dashboard With 25 Dummy Candidates</h2>
+      <ul>
+        <li><strong>Must-have match score (0–5):</strong> Clearly labeled <em>advice only — a human decides</em>.</li>
+        <li><strong>Hiring funnel:</strong> Visual Applied → Offer conversion across all 6 steps.</li>
+        <li><strong>Time-to-hire:</strong> Average days by role alongside pipeline duration (dummy data).</li>
+        <li><strong>Ask HR hand-overs by topic:</strong> Merges dummy baseline with live browser hand-over counts.</li>
+        <li><strong>Filters &amp; CSV export:</strong> Filter by role/step, inspect matched vs missing must-have skills per candidate.</li>
+      </ul>
+      <div class="slide-foot"><span>Hiring Dashboard</span><span>Slide 11 / 14</span></div>
+    </section>
+
+    <!-- Slide 12 -->
+    <section class="slide" data-note="Walk through real bugs caught during Step 6 cross-testing.">
+      <div class="kicker">Step 6 · Cross-Test &amp; Fixes</div>
+      <h2>Quality Assurance &amp; Key Fixes</h2>
+      <div class="grid-2">
+        <div class="box"><h3>Audits Passed</h3><p>Zero real emails/PII · Zero bias fields across all screens · 25 dummy candidates verified · Apps Script checks passed · Clean relative links.</p></div>
+        <div class="box warn"><h3>7 Issues Logged &amp; Fixed</h3><p>Expanded <code>Legal</code> (<code>visa</code>, <code>contract clause</code>), <code>Health</code> (everyday symptoms), <code>Score Request</code> (<code>my rating</code>, <code>final score</code>), <code>Crisis</code> (<code>suicidal</code>), and replaced comma-counting Sheet formula.</p></div>
+      </div>
+      <div class="slide-foot"><span>Testing Log (testing/test-log.md)</span><span>Slide 12 / 14</span></div>
+    </section>
+
+    <!-- Slide 13 -->
+    <section class="slide" data-note="Explain what HR must confirm before moving from prototype to real candidates.">
+      <div class="kicker">Readiness &amp; Next Steps</div>
+      <h2>Moving From Prototype to Real Launch</h2>
+      <ul>
+        <li><strong>Replace placeholders:</strong> Salary bands, benefits, hybrid days, dates, retention period, and named human contacts.</li>
+        <li><strong>Connect live Form:</strong> Create Form using <code>automation/google-form-questions.md</code>, paste <code>Code.gs</code>, update <code>GOOGLE_FORM_URL</code>.</li>
+        <li><strong>Confirm earlier docs:</strong> Swap final approved JDs and 40-Q FAQ into <code>knowledge.md</code>.</li>
+        <li><strong>Internal pilot:</strong> Test with 5–10 colleagues before opening to real applicants.</li>
+      </ul>
+      <div class="slide-foot"><span>Rollout Plan</span><span>Slide 13 / 14</span></div>
+    </section>
+
+    <!-- Slide 14 -->
+    <section class="slide title-slide" data-note="Transition straight into the live demo: Careers → Dummy Apply → Ack → Ask HR → Dashboard → Prompt Demo.">
+      <div class="kicker">Live Demo</div>
+      <h1>See HireSmart in Action</h1>
+      <p class="sub">Demo flow: <strong>1.</strong> Careers Page → <strong>2.</strong> Dummy Application → <strong>3.</strong> Auto-Acknowledgement → <strong>4.</strong> Ask HR (normal + sensitive) → <strong>5.</strong> Hiring Dashboard → <strong>6.</strong> Prompt Demo.</p>
+      <div class="pill-row">
+        <span class="pill">index.html</span>
+        <span class="pill">Google Form + Sheet</span>
+        <span class="pill">ask-hr.html</span>
+        <span class="pill">dashboard.html</span>
+      </div>
+      <div class="slide-foot"><span>TalentBridge Technologies · Thank You</span><span>Slide 14 / 14</span></div>
+    </section>
+  </main>
+
+  <div class="controls">
+    <div style="display:flex; gap:8px;">
+      <button class="btn" id="prevBtn" type="button">← Previous</button>
+      <button class="btn" id="nextBtn" type="button">Next →</button>
+    </div>
+    <div style="color:#cbd5e1; font-size:0.85rem;">Use ← / → arrow keys · <button class="btn" id="notesBtn" type="button" style="padding:6px 12px; font-size:0.8rem;">Toggle Speaker Notes</button> <button class="btn" type="button" onclick="window.print()" style="padding:6px 12px; font-size:0.8rem;">Print / Save PDF</button></div>
+  </div>
+  <div class="notes-box" id="notesBox"></div>
+
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const notesBox = document.getElementById("notesBox");
+    let current = 0;
+
+    function show(idx) {
+      current = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle("active", i === current));
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+      notesBox.textContent = "Speaker Note (Slide " + (current + 1) + "): " + (slides[current].dataset.note || "");
+    }
+
+    prevBtn.addEventListener("click", () => show(current - 1));
+    nextBtn.addEventListener("click", () => show(current + 1));
+    document.getElementById("notesBtn").addEventListener("click", () => notesBox.classList.toggle("open"));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); show(current + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(current - 1); }
+    });
+    show(0);
+  </script>
+</body>
+</html>
