@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hiring Dashboard — TalentBridge Technologies (HireSmart)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --ink: #0f1f33;
+      --muted: #4b5d73;
+      --border: #d9e2ec;
+      --primary: #0b6e6e;
+      --primary-dark: #084f4f;
+      --primary-soft: #e6f4f4;
+      --teal2: #159895;
+      --amber: #b45309;
+      --amber-bg: #fff7ed;
+      --amber-border: #fdba74;
+      --green: #166534;
+      --green-bg: #dcfce7;
+      --red: #991b1b;
+      --red-bg: #fee2e2;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 31, 51, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--teal2));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+    .brand small { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 500; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 7px 10px;
+      border-radius: 8px;
+    }
+    .nav-links a:hover, .nav-links a.active { background: var(--primary-soft); color: var(--primary-dark); text-decoration: none; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 18px; display: grid; gap: 18px; }
+
+    .notice {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: #7c2d12;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.89rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+      box-shadow: var(--shadow);
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 160px; }
+    .field label { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .field select, .field input {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    .btn {
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .btn:hover { background: #eef2f6; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    /* KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi .label { font-size: 0.8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .kpi .val { font-size: 2rem; font-weight: 800; color: var(--ink); line-height: 1.15; margin: 4px 0; }
+    .kpi .sub { font-size: 0.8rem; color: var(--muted); }
+
+    /* Charts */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 880px) {
+      .charts-grid { grid-template-columns: 1.1fr 0.9fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 4px; font-size: 1.05rem; }
+    .card .desc { margin: 0 0 14px; font-size: 0.83rem; color: var(--muted); }
+
+    .bar-list { display: grid; gap: 10px; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(125px, 165px) 1fr 70px;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+    .bar-label { font-weight: 600; color: var(--ink); }
+    .bar-track {
+      background: #edf2f7;
+      border-radius: 999px;
+      height: 18px;
+      overflow: hidden;
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--teal2));
+      transition: width 0.25s ease;
+    }
+    .bar-fill.amber { background: linear-gradient(90deg, #d97706, #f59e0b); }
+    .bar-fill.slate { background: linear-gradient(90deg, #334e68, #627d98); }
+    .bar-num { text-align: right; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+    /* Role time-to-hire mini grid */
+    .tth-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .tth-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .tth-item strong { display: block; font-size: 0.9rem; }
+    .tth-item .big { font-size: 1.45rem; font-weight: 800; color: var(--primary-dark); }
+    .tth-item small { color: var(--muted); font-size: 0.78rem; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid #edf2f7;
+      white-space: nowrap;
+    }
+    th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      background: #f8fafc;
+      position: sticky;
+      top: 0;
+    }
+    tbody tr { cursor: pointer; transition: background 0.12s ease; }
+    tbody tr:hover { background: var(--primary-soft); }
+
+    .score-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .s-high { background: var(--green-bg); color: var(--green); }
+    .s-mid { background: #fef9c3; color: #854d0e; }
+    .s-low { background: var(--red-bg); color: var(--red); }
+
+    .status-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.77rem;
+      background: #edf2f7;
+      color: #334e68;
+    }
+    .st-offer { background: var(--green-bg); color: var(--green); }
+    .st-review { background: var(--primary-soft); color: var(--primary-dark); }
+    .st-hold { background: #fef9c3; color: #854d0e; }
+    .st-declined { background: var(--red-bg); color: var(--red); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 31, 51, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 620px;
+      max-height: 86vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .modal-head h2 { margin: 0; font-size: 1.15rem; }
+    .modal-close {
+      border: 0;
+      background: #edf2f7;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-body { padding: 16px 20px 20px; display: grid; gap: 12px; }
+    .skill-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .skill-check.hit { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+    .skill-check.miss { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 8px 16px 24px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">TB</span>
+        <span>Hiring Dashboard <small>TalentBridge Technologies · HireSmart Prototype</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Careers</a>
+        <a href="ask-hr.html">Ask HR</a>
+        <a class="active" href="dashboard.html">Dashboard</a>
+        <a href="slides.html">Deck</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice">
+      <div><strong>Fairness &amp; Advice-Only Notice:</strong> Resume scores (0–5) count <strong>must-have skills only</strong> and are <strong>advice only — a human decides</strong>. Zero photo, age, gender, marital status, or origin fields exist here. All 25 candidates are <strong>dummy data</strong>.</div>
+      <span style="font-size:0.78rem; font-weight:700;">No real names/emails/phones</span>
+    </div>
+
+    <!-- Filters -->
+    <section class="toolbar" aria-label="Dashboard filters">
+      <div class="field">
+        <label for="roleFilter">Role</label>
+        <select id="roleFilter">
+          <option value="ALL">All Roles (3)</option>
+          <option value="Java Developer (Fresher)">Java Developer (Fresher)</option>
+          <option value="QA Engineer (Entry Level)">QA Engineer (Entry Level)</option>
+          <option value="Business Analyst (Fresher)">Business Analyst (Fresher)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="stepFilter">Current Step</label>
+        <select id="stepFilter">
+          <option value="ALL">All Steps (1–6)</option>
+          <option value="1">1 - Applied</option>
+          <option value="2">2 - Resume Screening</option>
+          <option value="3">3 - Skills Assessment</option>
+          <option value="4">4 - Structured Interview</option>
+          <option value="5">5 - Decision Meeting</option>
+          <option value="6">6 - Offer &amp; Feedback</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sortBy">Sort By</label>
+        <select id="sortBy">
+          <option value="id">Candidate ID</option>
+          <option value="score_desc">Must-Have Score (High → Low)</option>
+          <option value="step_desc">Highest Step Reached</option>
+          <option value="days_desc">Days in Process</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="searchBox">Search Dummy ID / Name</label>
+        <input id="searchBox" type="search" placeholder="e.g., TB-2026-0005" />
+      </div>
+      <button class="btn btn-primary" type="button" id="exportCsvBtn">Export Dummy CSV</button>
+    </section>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" aria-label="Summary KPIs">
+      <div class="kpi">
+        <div class="label">Candidates (Filtered)</div>
+        <div class="val" id="kpiTotal">25</div>
+        <div class="sub">Dummy dataset (25 total)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Avg Must-Have Advice</div>
+        <div class="val" id="kpiAvgScore">—</div>
+        <div class="sub">Out of 5 (must-have only)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Offers Made (Step 6)</div>
+        <div class="val" id="kpiOffers">—</div>
+        <div class="sub">Human panel approved</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Avg Time-to-Hire</div>
+        <div class="val" id="kpiTth">—</div>
+        <div class="sub">Dummy days (Offer stage) · Target: [placeholder]</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Ask HR Hand-Overs</div>
+        <div class="val" id="kpiHandovers">—</div>
+        <div class="sub">Dummy baseline + live session counts</div>
+      </div>
+    </section>
+
+    <!-- Charts -->
+    <section class="charts-grid">
+      <article class="card">
+        <h2>Hiring Funnel (Applied → Offer)</h2>
+        <p class="desc">Cumulative candidates who reached each step. Shows conversion from Step 1 (Applied).</p>
+        <div class="bar-list" id="funnelChart"></div>
+      </article>
+
+      <article class="card">
+        <h2>Ask HR Hand-Overs by Topic</h2>
+        <p class="desc">Counts only — message text is never stored. Merges dummy baseline with live Ask HR tests in this browser. <a href="#" id="resetLiveLink">Reset live counts</a></p>
+        <div class="bar-list" id="handoverChart"></div>
+      </article>
+    </section>
+
+    <!-- Time-to-Hire by Role -->
+    <section class="card">
+      <h2>Time-to-Hire &amp; Process Duration (Dummy Data)</h2>
+      <p class="desc">Average days from Apply to Offer (for Step 6 offers) alongside average days in pipeline for all candidates per role. Target benchmark: <code>[total days placeholder]</code>.</p>
+      <div class="tth-grid" id="tthGrid"></div>
+    </section>
+
+    <!-- Candidate Table -->
+    <section class="card">
+      <h2>Candidate Screening Table (Must-Have Skills Only · Advice Only)</h2>
+      <p class="desc">Click any candidate row to view matched vs missing must-have skills. Nice-to-have skills are <strong>not scored</strong> in initial screening.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Candidate ID</th>
+              <th>Dummy Name</th>
+              <th>Role</th>
+              <th>Current Step</th>
+              <th>Must-Have Score (Advice)</th>
+              <th>Days in Process</th>
+              <th>Human Status</th>
+            </tr>
+          </thead>
+          <tbody id="candidateBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    TalentBridge Technologies · HireSmart Prototype · Dummy data only · No personal-bias fields (photo, age, gender, marital status, origin).
+  </footer>
+
+  <!-- Candidate Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="detailTitle">Candidate Details</h2>
+          <div id="detailSub" style="font-size:0.84rem; color:var(--muted);"></div>
+        </div>
+        <button class="modal-close" type="button" id="detailClose" aria-label="Close details">×</button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const ROLE_SKILLS = {
+      "Java Developer (Fresher)": {
+        mustHave: [
+          "Core Java fundamentals (OOP, collections, exceptions)",
+          "Basic SQL and relational database queries",
+          "Basic Git / version control usage",
+          "Problem solving and writing simple clean functions",
+          "Clear written/verbal communication of technical ideas"
+        ],
+        niceToHave: "Spring Boot, REST API/JSON, JUnit, Java project link"
+      },
+      "QA Engineer (Entry Level)": {
+        mustHave: [
+          "Software testing fundamentals (manual test cases)",
+          "Clear bug reporting (steps to reproduce, severity)",
+          "Understanding of SDLC / STLC basics",
+          "Attention to detail and structured thinking",
+          "Clear written communication for team collaboration"
+        ],
+        niceToHave: "Basic SQL, API testing (Postman), test automation, Jira/GitHub Issues"
+      },
+      "Business Analyst (Fresher)": {
+        mustHave: [
+          "Requirements gathering and structured note-taking",
+          "Spreadsheet basics (Excel / Google Sheets)",
+          "Process mapping and clear documentation",
+          "Analytical problem solving and clarifying questions",
+          "Clear stakeholder communication (written & verbal)"
+        ],
+        niceToHave: "Basic SQL, BI/dashboard tools, Agile/Scrum basics, wireframing"
+      }
+    };
+
+    const STEP_LABELS = {
+      1: "1 - Applied",
+      2: "2 - Resume Screening",
+      3: "3 - Skills Assessment",
+      4: "4 - Structured Interview (2x)",
+      5: "5 - Decision Meeting",
+      6: "6 - Offer & Feedback"
+    };
+
+    // 25 Dummy Candidates ONLY — zero bias fields (no photo, age, gender, marital status, origin)
+    // matched = array of 5 booleans matching ROLE_SKILLS[role].mustHave
+    const CANDIDATES = [
+      // Java Developer (Fresher) — 9 dummy candidates
+      { id: "TB-2026-0001", name: "Demo Candidate 01", role: "Java Developer (Fresher)", step: 6, days: 21, status: "Offer Extended", matched: [1,1,1,1,1] },
+      { id: "TB-2026-0002", name: "Demo Candidate 02", role: "Java Developer (Fresher)", step: 5, days: 18, status: "Human Review", matched: [1,1,1,1,0] },
+      { id: "TB-2026-0003", name: "Demo Candidate 03", role: "Java Developer (Fresher)", step: 4, days: 14, status: "Interviewing", matched: [1,1,1,0,1] },
+      { id: "TB-2026-0004", name: "Demo Candidate 04", role: "Java Developer (Fresher)", step: 4, days: 15, status: "Interviewing", matched: [1,1,0,1,1] },
+      { id: "TB-2026-0005", name: "Demo Candidate 05", role: "Java Developer (Fresher)", step: 3, days: 9,  status: "Assessment Sent", matched: [1,0,1,1,0] },
+      { id: "TB-2026-0006", name: "Demo Candidate 06", role: "Java Developer (Fresher)", step: 3, days: 10, status: "Assessment Sent", matched: [1,1,1,0,0] },
+      { id: "TB-2026-0007", name: "Demo Candidate 07", role: "Java Developer (Fresher)", step: 2, days: 5,  status: "Human Hold", matched: [1,0,0,1,0] },
+      { id: "TB-2026-0008", name: "Demo Candidate 08", role: "Java Developer (Fresher)", step: 2, days: 4,  status: "Declined (Human)", matched: [0,0,1,0,0] },
+      { id: "TB-2026-0009", name: "Demo Candidate 09", role: "Java Developer (Fresher)", step: 1, days: 1,  status: "New Applied", matched: [1,1,0,0,1] },
+
+      // QA Engineer (Entry Level) — 8 dummy candidates
+      { id: "TB-2026-0010", name: "Demo Candidate 10", role: "QA Engineer (Entry Level)", step: 6, days: 18, status: "Offer Extended", matched: [1,1,1,1,1] },
+      { id: "TB-2026-0011", name: "Demo Candidate 11", role: "QA Engineer (Entry Level)", step: 5, days: 16, status: "Human Review", matched: [1,1,1,1,0] },
+      { id: "TB-2026-0012", name: "Demo Candidate 12", role: "QA Engineer (Entry Level)", step: 4, days: 12, status: "Interviewing", matched: [1,1,1,0,1] },
+      { id: "TB-2026-0013", name: "Demo Candidate 13", role: "QA Engineer (Entry Level)", step: 3, days: 8,  status: "Assessment Sent", matched: [1,1,0,1,0] },
+      { id: "TB-2026-0014", name: "Demo Candidate 14", role: "QA Engineer (Entry Level)", step: 3, days: 7,  status: "Assessment Sent", matched: [1,0,1,1,0] },
+      { id: "TB-2026-0015", name: "Demo Candidate 15", role: "QA Engineer (Entry Level)", step: 2, days: 4,  status: "Human Review", matched: [1,0,0,1,0] },
+      { id: "TB-2026-0016", name: "Demo Candidate 16", role: "QA Engineer (Entry Level)", step: 2, days: 3,  status: "Declined (Human)", matched: [0,0,0,1,0] },
+      { id: "TB-2026-0017", name: "Demo Candidate 17", role: "QA Engineer (Entry Level)", step: 1, days: 2,  status: "New Applied", matched: [1,1,0,0,0] },
+
+      // Business Analyst (Fresher) — 8 dummy candidates
+      { id: "TB-2026-0018", name: "Demo Candidate 18", role: "Business Analyst (Fresher)", step: 6, days: 24, status: "Offer Extended", matched: [1,1,1,1,1] },
+      { id: "TB-2026-0019", name: "Demo Candidate 19", role: "Business Analyst (Fresher)", step: 4, days: 15, status: "Interviewing", matched: [1,1,1,0,1] },
+      { id: "TB-2026-0020", name: "Demo Candidate 20", role: "Business Analyst (Fresher)", step: 4, days: 14, status: "Interviewing", matched: [1,1,0,1,1] },
+      { id: "TB-2026-0021", name: "Demo Candidate 21", role: "Business Analyst (Fresher)", step: 3, days: 9,  status: "Assessment Sent", matched: [1,1,0,1,0] },
+      { id: "TB-2026-0022", name: "Demo Candidate 22", role: "Business Analyst (Fresher)", step: 2, days: 6,  status: "Human Hold", matched: [0,1,1,0,1] },
+      { id: "TB-2026-0023", name: "Demo Candidate 23", role: "Business Analyst (Fresher)", step: 2, days: 5,  status: "Declined (Human)", matched: [0,1,0,0,0] },
+      { id: "TB-2026-0024", name: "Demo Candidate 24", role: "Business Analyst (Fresher)", step: 1, days: 2,  status: "New Applied", matched: [1,0,1,1,0] },
+      { id: "TB-2026-0025", name: "Demo Candidate 25", role: "Business Analyst (Fresher)", step: 1, days: 1,  status: "New Applied", matched: [1,1,0,0,1] }
+    ].map(c => ({
+      ...c,
+      score: c.matched.reduce((a, b) => a + b, 0) // 0–5 must-have match ONLY
+    }));
+
+    // Dummy baseline Ask HR hand-over counts by topic (no message content stored)
+    const BASE_HANDOVERS = {
+      "Harassment": 4,
+      "Health / Accommodations": 5,
+      "Pay Disputes": 4,
+      "Data Rights": 3,
+      "Complaints": 3,
+      "Legal": 2,
+      "Discipline": 2,
+      "Score Request": 6,
+      "Crisis / Safety": 1,
+      "Unknown / General": 3
+    };
+
+    const roleFilter = document.getElementById("roleFilter");
+    const stepFilter = document.getElementById("stepFilter");
+    const sortBy = document.getElementById("sortBy");
+    const searchBox = document.getElementById("searchBox");
+    const candidateBody = document.getElementById("candidateBody");
+    const funnelChart = document.getElementById("funnelChart");
+    const handoverChart = document.getElementById("handoverChart");
+    const tthGrid = document.getElementById("tthGrid");
+    const detailModal = document.getElementById("detailModal");
+
+    function getMergedHandovers() {
+      const merged = { ...BASE_HANDOVERS };
+      try {
+        const live = JSON.parse(localStorage.getItem("hiresmart_handover_counts") || "{}");
+        Object.keys(live).forEach(k => {
+          merged[k] = (merged[k] || 0) + Number(live[k] || 0);
+        });
+      } catch (_) {}
+      return merged;
+    }
+
+    function getFiltered() {
+      const role = roleFilter.value;
+      const step = stepFilter.value;
+      const q = searchBox.value.trim().toLowerCase();
+
+      let list = CANDIDATES.filter(c => {
+        if (role !== "ALL" && c.role !== role) return false;
+        if (step !== "ALL" && String(c.step) !== step) return false;
+        if (q && !(c.id.toLowerCase().includes(q) || c.name.toLowerCase().includes(q) || c.role.toLowerCase().includes(q))) {
+          return false;
+        }
+        return true;
+      });
+
+      const mode = sortBy.value;
+      list = [...list].sort((a, b) => {
+        if (mode === "score_desc") return b.score - a.score || b.step - a.step;
+        if (mode === "step_desc") return b.step - a.step || b.score - a.score;
+        if (mode === "days_desc") return b.days - a.days;
+        return a.id.localeCompare(b.id);
+      });
+      return list;
+    }
+
+    function render() {
+      const rows = getFiltered();
+      const total = rows.length;
+      const avgScore = total ? (rows.reduce((s, c) => s + c.score, 0) / total).toFixed(1) : "0.0";
+      const offers = rows.filter(c => c.step === 6);
+      const avgTth = offers.length
+        ? Math.round(offers.reduce((s, c) => s + c.days, 0) / offers.length) + " d"
+        : "—";
+
+      const handovers = getMergedHandovers();
+      const totalHandovers = Object.values(handovers).reduce((a, b) => a + b, 0);
+
+      document.getElementById("kpiTotal").textContent = String(total);
+      document.getElementById("kpiAvgScore").textContent = total ? `${avgScore} / 5` : "—";
+      document.getElementById("kpiOffers").textContent = String(offers.length);
+      document.getElementById("kpiTth").textContent = avgTth;
+      document.getElementById("kpiHandovers").textContent = String(totalHandovers);
+
+      // Funnel (based on selected role, ignoring current step dropdown so funnel stays meaningful)
+      const roleRows = roleFilter.value === "ALL"
+        ? CANDIDATES
+        : CANDIDATES.filter(c => c.role === roleFilter.value);
+      const base = Math.max(roleRows.length, 1);
+      funnelChart.innerHTML = "";
+      [1, 2, 3, 4, 5, 6].forEach(s => {
+        const count = roleRows.filter(c => c.step >= s).length;
+        const pct = Math.round((count / base) * 100);
+        const div = document.createElement("div");
+        div.className = "bar-row";
+        div.innerHTML = `
+          <div class="bar-label">${STEP_LABELS[s]}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+          <div class="bar-num">${count} (${pct}%)</div>
+        `;
+        funnelChart.appendChild(div);
+      });
+
+      // Hand-over chart
+      const hEntries = Object.entries(handovers).sort((a, b) => b[1] - a[1]);
+      const hMax = Math.max(...hEntries.map(e => e[1]), 1);
+      handoverChart.innerHTML = "";
+      hEntries.forEach(([topic, count]) => {
+        const w = Math.round((count / hMax) * 100);
+        const div = document.createElement("div");
+        div.className = "bar-row";
+        div.innerHTML = `
+          <div class="bar-label">${topic}</div>
+          <div class="bar-track"><div class="bar-fill amber" style="width:${w}%;"></div></div>
+          <div class="bar-num">${count}</div>
+        `;
+        handoverChart.appendChild(div);
+      });
+
+      // Time-to-hire by role
+      tthGrid.innerHTML = "";
+      Object.keys(ROLE_SKILLS).forEach(roleName => {
+        const rAll = CANDIDATES.filter(c => c.role === roleName);
+        const rOff = rAll.filter(c => c.step === 6);
+        const offerDays = rOff.length
+          ? Math.round(rOff.reduce((s, c) => s + c.days, 0) / rOff.length)
+          : null;
+        const avgPipe = rAll.length
+          ? (rAll.reduce((s, c) => s + c.days, 0) / rAll.length).toFixed(1)
+          : "0";
+        const box = document.createElement("div");
+        box.className = "tth-item";
+        box.innerHTML = `
+          <strong>${roleName}</strong>
+          <div class="big">${offerDays !== null ? offerDays + " days" : "—"}</div>
+          <small>Time-to-hire (${rOff.length} dummy offer) · Avg pipeline: ${avgPipe}d across ${rAll.length} candidates</small>
+        `;
+        tthGrid.appendChild(box);
+      });
+
+      // Table
+      candidateBody.innerHTML = "";
+      if (!rows.length) {
+        candidateBody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:22px;">No dummy candidates match these filters.</td></tr>`;
+        return;
+      }
+
+      rows.forEach(c => {
+        const sClass = c.score >= 4 ? "s-high" : c.score >= 2 ? "s-mid" : "s-low";
+        const stClass = c.step === 6 ? "st-offer"
+          : c.status.includes("Declined") ? "st-declined"
+          : c.status.includes("Hold") ? "st-hold"
+          : "st-review";
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${c.id}</strong></td>
+          <td>${c.name}</td>
+          <td>${c.role}</td>
+          <td>${STEP_LABELS[c.step]}</td>
+          <td><span class="score-pill ${sClass}">${c.score} / 5</span> <small style="color:var(--muted)">(advice)</small></td>
+          <td>${c.days} d</td>
+          <td><span class="status-pill ${stClass}">${c.status}</span></td>
+        `;
+        tr.addEventListener("click", () => openDetail(c));
+        candidateBody.appendChild(tr);
+      });
+    }
+
+    function openDetail(c) {
+      const spec = ROLE_SKILLS[c.role];
+      document.getElementById("detailTitle").textContent = `${c.name} (${c.id})`;
+      document.getElementById("detailSub").textContent = `${c.role} · ${STEP_LABELS[c.step]} · ${c.days} days (dummy)`;
+      document.getElementById("detailBody").innerHTML = `
+        <div style="background:var(--amber-bg); border:1px solid var(--amber-border); border-radius:10px; padding:10px 12px; font-size:0.86rem; color:#7c2d12;">
+          <strong>Advice Score: ${c.score} / 5</strong> (must-have skills only). Human status: <strong>${c.status}</strong>. A human always makes the final decision.
+        </div>
+        <div>
+          <h3 style="margin:0 0 8px; font-size:0.95rem;">Must-Have Skills Checklist (Scored 0–5)</h3>
+          <div style="display:grid; gap:6px;">
+            ${spec.mustHave.map((sk, idx) => `
+              <div class="skill-check ${c.matched[idx] ? "hit" : "miss"}">
+                <strong>${c.matched[idx] ? "✓" : "✗"}</strong>
+                <span>${sk}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+        <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:0.85rem; color:var(--muted);">
+          <strong>Nice-to-have (NOT scored in initial screening):</strong> ${spec.niceToHave}
+        </div>
+        <div style="font-size:0.8rem; color:var(--muted);">
+          Fairness audit: Zero photo, age, DOB, gender, marital status, or origin attributes exist for this record.
+        </div>
+      `;
+      detailModal.classList.add("open");
+    }
+
+    function exportCsv() {
+      const rows = getFiltered();
+      const headers = ["Candidate ID", "Dummy Name", "Role", "Current Step", "Must-Have Advice Score (0-5)", "Days in Process", "Human Status"];
+      const lines = [headers.join(",")];
+      rows.forEach(c => {
+        lines.push([
+          c.id,
+          `"${c.name}"`,
+          `"${c.role}"`,
+          `"${STEP_LABELS[c.step]}"`,
+          c.score,
+          c.days,
+          `"${c.status}"`
+        ].join(","));
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "hiresmart-dummy-candidates.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    [roleFilter, stepFilter, sortBy].forEach(el => el.addEventListener("change", render));
+    searchBox.addEventListener("input", render);
+    document.getElementById("exportCsvBtn").addEventListener("click", exportCsv);
+    document.getElementById("detailClose").addEventListener("click", () => detailModal.classList.remove("open"));
+    detailModal.addEventListener("click", (e) => { if (e.target === detailModal) detailModal.classList.remove("open"); });
+    document.getElementById("resetLiveLink").addEventListener("click", (e) => {
+      e.preventDefault();
+      try { localStorage.removeItem("hiresmart_handover_counts"); } catch (_) {}
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
