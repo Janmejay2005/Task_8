@@ -283,3 +283,9 @@ Ask HR **must immediately hand over** when a message involves:
 7. **Privacy & Dummy Data:** Prototype uses dummy data only. Never paste real candidate CVs, phone numbers, IDs, or private records into public tools or third-party AI services. Retention period: `[data retention period placeholder]`.
 8. **Transparency:** Candidates are told when they are interacting with an automated assistant, given an always-visible **Talk to a person** button, and notified about the 6-step process.
 9. **Accountability:** Log hand-over counts by topic (without storing private message content) to monitor trends and improve FAQ clarity. Review owner: `[HR AI Governance Owner placeholder]`.
+
+---
+
+## 9. Changelog
+- **v1.0 (Step 1):** Initial single-source-of-truth draft created with 3 role JDs, 6 hiring steps, 40-Q FAQ, hand-over scripts, and 1-page HR AI usage guidelines.
+- **v1.1 (Step 6):** Cross-tested against `ask-hr.html`. Added broader sensitive-topic phrasing (`suicidal`, bare `visa`, `contract clause`, everyday medical terms like `headache`/`fever`/`injury`/`allergy`, and `my rating`/`final score` score-request phrasing) to match `ask-hr.html` rules. Confirmed zero real emails/PII and all unconfirmed facts remain `[placeholder]`.

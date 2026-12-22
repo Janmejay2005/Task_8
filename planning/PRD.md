@@ -2,8 +2,8 @@
 
 **Employer:** TalentBridge Technologies (fictional)  
 **Product:** HireSmart — Fair, Privacy-Respecting Hiring & HR Assistant Prototype  
-**Status:** Draft v1.0 (Step 1 Planning Pack)  
-**Last Updated:** `[date]`  
+**Status:** v1.1 (Cross-tested in Step 6)  
+**Last Updated:** `2026-12-22` *(prototype build date; live launch date: `[placeholder]`)*  
 **Owner:** `[owner name]`
 
 > **Data Notice:** This prototype uses **dummy data only**. All unconfirmed details appear as `[placeholder]`. Replace draft content with TalentBridge's earlier source files (JDs, 40-question FAQ, hand-over rules, and HR AI usage guidelines) where needed.
@@ -60,3 +60,14 @@ Targets are marked `[placeholder]` until confirmed by TalentBridge HR.
 - Never invent facts. Unconfirmed info = `[placeholder]`.
 - Human-in-the-loop: AI/scoring supports humans; humans make every hiring decision.
 - Free tools only.
+
+## 7. Prototype Files & Verification (v1.1)
+| Step | Artifact | Status |
+| :--- | :--- | :--- |
+| Step 1 | `planning/PRD.md`, `planning/wireframes.md`, `planning/tools.md`, `knowledge.md` | Done |
+| Step 2 | `index.html` (mobile-friendly Careers Page) | Done |
+| Step 3 | `automation/google-form-questions.md`, `sheet-layout.md`, `Code.gs`, `setup-guide.md` | Done |
+| Step 4 | `ask-hr.html` + `tests/ask-hr-tests.md` (10+ tests) | Done (BUG-01..03, 05 fixed) |
+| Step 5 | `dashboard.html` (25 dummy candidates, funnel, TTH, hand-overs) | Done |
+| Step 6 | `testing/test-log.md` (7 issues logged & resolved) | Done |
+| Step 7 | `README.md`, `docs/solution-document.md`, `slides.html`, `docs/*-demo-script.md` | Done |
