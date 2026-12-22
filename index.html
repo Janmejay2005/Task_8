@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Careers at TalentBridge Technologies — HireSmart</title>
+  <meta name="description" content="Fair, skills-first, privacy-respecting fresher and entry-level roles at TalentBridge Technologies." />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --ink: #0f1f33;
+      --muted: #4b5d73;
+      --border: #d9e2ec;
+      --primary: #0b6e6e;
+      --primary-dark: #084f4f;
+      --primary-soft: #e6f4f4;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --badge-ph-bg: #fff7ed;
+      --badge-ph-ink: #9a3412;
+      --badge-ph-border: #fdba74;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 31, 51, 0.06);
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 18px; }
+
+    /* Prototype notice bar */
+    .notice-bar {
+      background: #0f1f33;
+      color: #e6eef7;
+      font-size: 0.82rem;
+      padding: 8px 16px;
+      text-align: center;
+    }
+    .notice-bar strong { color: #7ee8e8; }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--ink);
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #159895);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .brand span small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+      line-height: 1.1;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 7px 11px;
+      border-radius: 8px;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      text-decoration: none !important;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #fff; color: var(--primary-dark); border-color: var(--primary); }
+    .btn-secondary:hover { background: var(--primary-soft); }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--border); }
+    .btn-ghost:hover { background: #eef2f6; }
+    .btn-sm { padding: 8px 13px; font-size: 0.86rem; }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 32px;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(11, 110, 110, 0.12), transparent 42%),
+        radial-gradient(circle at 90% 10%, rgba(21, 152, 149, 0.10), transparent 40%),
+        #fff;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (min-width: 820px) {
+      .hero { padding: 56px 0 46px; }
+      .hero-grid { grid-template-columns: 1.35fr 0.65fr; gap: 36px; }
+    }
+    .eyebrow {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(1.85rem, 4.2vw, 2.75rem);
+      line-height: 1.15;
+      margin: 0 0 12px;
+      letter-spacing: -0.025em;
+    }
+    .hero p.lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin: 0 0 20px;
+      max-width: 60ch;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .hero-card h2 {
+      font-size: 0.95rem;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+    .promise-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+    .promise-list li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .check {
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.72rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    section { padding: 40px 0; }
+    section.alt { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head { margin-bottom: 22px; }
+    .section-head h2 {
+      font-size: clamp(1.35rem, 2.8vw, 1.75rem);
+      margin: 0 0 6px;
+      letter-spacing: -0.015em;
+    }
+    .section-head p { margin: 0; color: var(--muted); max-width: 68ch; }
+
+    /* Placeholder tag */
+    .ph {
+      display: inline-block;
+      background: var(--badge-ph-bg);
+      color: var(--badge-ph-ink);
+      border: 1px dashed var(--badge-ph-border);
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 0.82em;
+      font-weight: 600;
+    }
+
+    /* Role Cards */
+    .roles-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 760px) {
+      .roles-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .role-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .role-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .chip {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .chip-gray { background: #edf2f7; color: #334e68; }
+    .role-card h3 { margin: 0; font-size: 1.2rem; }
+    .role-card p.summary { margin: 0; font-size: 0.92rem; color: var(--muted); }
+    .skill-preview { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; font-size: 0.86rem; }
+    .skill-preview li::before { content: "• "; color: var(--primary); font-weight: 800; }
+    .role-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid #edf2f7;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .role-footer .btn { flex: 1 1 120px; }
+
+    /* Benefits grid */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 620px) { .benefits-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .benefits-grid { grid-template-columns: repeat(4, 1fr); } }
+    .benefit-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .benefit-card h3 { font-size: 0.95rem; margin: 0 0 6px; }
+    .benefit-card p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+
+    /* Hiring steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 680px) { .steps-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1020px) { .steps-grid { grid-template-columns: repeat(3, 1fr); } }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .step-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .step-card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .step-card p { margin: 0 0 10px; font-size: 0.89rem; color: var(--muted); }
+
+    /* Timeline strip */
+    .timeline-box {
+      margin-top: 20px;
+      background: var(--primary-soft);
+      border: 1px solid #b5dede;
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.92rem;
+    }
+
+    /* Fairness strip */
+    .fair-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) { .fair-grid { grid-template-columns: repeat(3, 1fr); } }
+    .fair-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .fair-card h3 { margin: 0 0 6px; font-size: 1rem; color: var(--primary-dark); }
+    .fair-card p { margin: 0; font-size: 0.89rem; color: var(--muted); }
+
+    /* FAQ Accordion */
+    .faq-list { display: grid; gap: 10px; max-width: 820px; }
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0;
+      overflow: hidden;
+    }
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 18px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      color: var(--primary);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item[open] summary { border-bottom: 1px solid #edf2f7; background: #fafcfd; }
+    .faq-answer {
+      padding: 13px 18px 16px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      background: #0f1f33;
+      color: #cbd5e1;
+      padding: 28px 0;
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    footer a { color: #7ee8e8; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 31, 51, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    }
+    .modal-head {
+      position: sticky;
+      top: 0;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .modal-head h2 { margin: 0; font-size: 1.25rem; }
+    .modal-close {
+      background: #edf2f7;
+      border: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .modal-body { padding: 18px 20px 22px; display: grid; gap: 16px; }
+    .jd-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .jd-box h3 { margin: 0 0 8px; font-size: 0.96rem; color: var(--primary-dark); }
+    .jd-box ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 0.9rem; color: var(--ink); }
+    .modal-foot {
+      position: sticky;
+      bottom: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Sticky mobile CTA */
+    .mobile-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      gap: 8px;
+      z-index: 35;
+    }
+    .mobile-cta .btn { flex: 1; }
+    @media (min-width: 760px) { .mobile-cta { display: none; } }
+    @media (max-width: 759px) { body { padding-bottom: 64px; } }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="notice-bar">
+    <strong>Prototype Notice:</strong> TalentBridge Technologies is fictional. <strong>Dummy data only.</strong> Unconfirmed details appear as <code>[placeholder]</code>.
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">TB</span>
+        <span>TalentBridge Technologies <small>HireSmart Careers Prototype</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="active" href="#roles">Roles</a>
+        <a href="#process">Hiring Steps</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#faq">FAQ</a>
+        <a href="ask-hr.html">Ask HR</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="slides.html">Deck</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Hybrid · Entry-Level &amp; Fresher Roles</span>
+          <h1>Fair, skills-first careers at TalentBridge Technologies.</h1>
+          <p class="lead">
+            Start your tech or business career with a transparent 6-step process. We score <strong>must-have skills only</strong>—no photo, age, gender, marital status, or origin fields—and humans make every decision.
+          </p>
+          <div class="hero-actions">
+            <a href="#roles" class="btn btn-primary">View 3 Open Roles</a>
+            <a href="ask-hr.html" class="btn btn-secondary">Ask HR Assistant</a>
+            <a href="#process" class="btn btn-ghost">See Hiring Steps</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Fairness promise">
+          <h2>Our Hiring Promise</h2>
+          <ul class="promise-list">
+            <li><span class="check">✓</span><span><strong>Zero bias fields:</strong> No photo, age, gender, marital status, or origin requested.</span></li>
+            <li><span class="check">✓</span><span><strong>Skills first:</strong> Initial screening checks must-have skills only (0–5 rubric).</span></li>
+            <li><span class="check">✓</span><span><strong>Humans decide:</strong> Two interviewers use a scoring guide; no AI hires or rejects.</span></li>
+            <li><span class="check">✓</span><span><strong>Work model:</strong> Hybrid (<span class="ph">[office location]</span>, <span class="ph">[hybrid days]</span>).</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Open Roles -->
+    <section id="roles">
+      <div class="container">
+        <div class="section-head">
+          <h2>Open Roles (3)</h2>
+          <p>Click <strong>View Full JD</strong> to inspect responsibilities, must-have skills (scored), and nice-to-have skills (not scored in initial screening). Use <strong>Apply Now</strong> to open the skills-based Google Form.</p>
+        </div>
+        <div class="roles-grid" id="rolesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Benefits (Placeholders) -->
+    <section id="benefits" class="alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Benefits &amp; Support <span class="ph">[Unconfirmed Placeholders]</span></h2>
+          <p>Exact benefit packages are pending HR confirmation. We never invent benefits—items below are marked clearly until confirmed.</p>
+        </div>
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <h3>Health &amp; Wellbeing</h3>
+            <p><span class="ph">[health benefits placeholder]</span></p>
+          </div>
+          <div class="benefit-card">
+            <h3>Time Off &amp; Leave</h3>
+            <p><span class="ph">[leave policy placeholder]</span></p>
+          </div>
+          <div class="benefit-card">
+            <h3>Learning Budget</h3>
+            <p><span class="ph">[learning budget placeholder]</span></p>
+          </div>
+          <div class="benefit-card">
+            <h3>Hybrid &amp; Equipment</h3>
+            <p><span class="ph">[hybrid allowance / laptop placeholder]</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hiring Steps & Timeline -->
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <h2>6-Step Hiring Process &amp; Timeline</h2>
+          <p>Every open role follows the same structured, fair process from application to offer and feedback.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">Step 1</span>
+            <h3>Apply</h3>
+            <p>Submit the skills-based Google Form (no photo or personal-bias fields). Get an automatic email with your Candidate ID and timestamp.</p>
+            <span class="ph">[Day 0]</span>
+          </article>
+          <article class="step-card">
+            <span class="step-num">Step 2</span>
+            <h3>Structured Resume Screening</h3>
+            <p>A human reviewer checks <strong>must-have skills only</strong> on a 0–5 scale. Any automated score is advice only.</p>
+            <span class="ph">[days placeholder]</span>
+          </article>
+          <article class="step-card">
+            <span class="step-num">Step 3</span>
+            <h3>Skills Assessment</h3>
+            <p>Complete a role-specific practical task. Accommodations are handled privately by a human HR contact.</p>
+            <span class="ph">[days placeholder]</span>
+          </article>
+          <article class="step-card">
+            <span class="step-num">Step 4</span>
+            <h3>Structured Interview</h3>
+            <p>Meet <strong>2 interviewers</strong> who ask role-aligned questions and score independently using a shared scoring guide.</p>
+            <span class="ph">[days placeholder]</span>
+          </article>
+          <article class="step-card">
+            <span class="step-num">Step 5</span>
+            <h3>Decision Meeting</h3>
+            <p>The human hiring panel reviews structured feedback together and makes the final hiring decision.</p>
+            <span class="ph">[days placeholder]</span>
+          </article>
+          <article class="step-card">
+            <span class="step-num">Step 6</span>
+            <h3>Offer and Feedback</h3>
+            <p>We share the outcome, written offer terms (if selected), and feedback per <span class="ph">[feedback policy placeholder]</span>.</p>
+            <span class="ph">[days placeholder]</span>
+          </article>
+        </div>
+        <div class="timeline-box">
+          <div><strong>Overall Target Time-to-Hire:</strong> <span class="ph">[total days placeholder]</span></div>
+          <div><strong>Application Window:</strong> <span class="ph">[open / close dates placeholder]</span></div>
+          <div><strong>Data Retention:</strong> <span class="ph">[data retention period placeholder]</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fairness & Privacy Promise -->
+    <section class="alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Fairness, Privacy &amp; AI Transparency</h2>
+          <p>How HireSmart protects candidates throughout the process.</p>
+        </div>
+        <div class="fair-grid">
+          <div class="fair-card">
+            <h3>No Bias Fields</h3>
+            <p>We never ask for photos, age, date of birth, gender, marital status, or nationality/origin anywhere in our form, sheet, or dashboard.</p>
+          </div>
+          <div class="fair-card">
+            <h3>Human Decisions Only</h3>
+            <p>Dummy resume scoring is advice to help humans prioritize reviews. Ask HR never shares scores and never makes hiring decisions.</p>
+          </div>
+          <div class="fair-card">
+            <h3>Always a Human Available</h3>
+            <p>Sensitive topics (harassment, health, pay disputes, legal, data rights, discipline, crisis) are handed directly to a named human contact.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Frequently Asked Questions</h2>
+          <p>Key answers straight from our knowledge file. Have another question? <a href="ask-hr.html">Chat with Ask HR</a> or contact <span class="ph">[HR Contact Name placeholder]</span>.</p>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+        <div style="margin-top: 20px;">
+          <a href="ask-hr.html" class="btn btn-secondary">Open Ask HR Assistant →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>TalentBridge Technologies</strong> (Fictional Prototype — Dummy Data Only)<br />
+        HR Contact: <span class="ph">[hr-contact@placeholder.invalid]</span> · Privacy/DPO: <span class="ph">[privacy@placeholder.invalid]</span>
+      </div>
+      <div style="display:flex; gap:14px; flex-wrap:wrap;">
+        <a href="ask-hr.html">Ask HR</a>
+        <a href="dashboard.html">Hiring Dashboard</a>
+        <a href="slides.html">Slide Deck</a>
+        <a href="knowledge.md">Knowledge File</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile sticky bar -->
+  <div class="mobile-cta" aria-label="Quick actions">
+    <button class="btn btn-primary btn-sm" id="mobileApplyBtn" type="button">Apply Now</button>
+    <a class="btn btn-secondary btn-sm" href="ask-hr.html">Ask HR</a>
+  </div>
+
+  <!-- JD Modal -->
+  <div class="modal-backdrop" id="jdModal" role="dialog" aria-modal="true" aria-labelledby="jdTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="jdTitle">Role Title</h2>
+          <div id="jdMeta" style="margin-top:6px; display:flex; flex-wrap:wrap; gap:6px; font-size:0.78rem;"></div>
+        </div>
+        <button class="modal-close" type="button" id="jdClose" aria-label="Close job description">×</button>
+      </div>
+      <div class="modal-body" id="jdBody"></div>
+      <div class="modal-foot">
+        <span style="font-size:0.82rem; color:var(--muted);">No photo, age, gender, marital status, or origin required.</span>
+        <button class="btn btn-primary" type="button" id="jdApplyBtn">Apply via Google Form →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form URL Setup Notice Modal (shown until user replaces placeholder URL) -->
+  <div class="modal-backdrop" id="formModal" role="dialog" aria-modal="true" aria-labelledby="formModalTitle">
+    <div class="modal" style="max-width: 520px;">
+      <div class="modal-head">
+        <h2 id="formModalTitle">Google Form Link Placeholder</h2>
+        <button class="modal-close" type="button" id="formModalClose" aria-label="Close notice">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0; font-size:0.94rem; color:var(--muted);">
+          The prototype keeps the Google Form URL as a <code>[placeholder]</code> until you create your own Form using the guide in <code>automation/setup-guide.md</code>.
+        </p>
+        <div class="jd-box">
+          <h3>How to connect your Form (1 minute)</h3>
+          <ul>
+            <li>Follow <strong>automation/google-form-questions.md</strong> to build the bias-free Form.</li>
+            <li>Copy your live Google Form share link.</li>
+            <li>Open <code>index.html</code> and replace <code>GOOGLE_FORM_URL</code> at the top of the script.</li>
+          </ul>
+        </div>
+        <p style="margin:0; font-size:0.86rem; color:var(--muted);">
+          Selected role for demo: <strong id="selectedRoleLabel">—</strong>
+        </p>
+      </div>
+      <div class="modal-foot">
+        <a href="automation/setup-guide.md" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">View Setup Guide (.md)</a>
+        <button class="btn btn-primary btn-sm" type="button" id="formModalOk">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Replace this placeholder with your real Google Form link after completing Step 3:
+    const GOOGLE_FORM_URL = "[Google Form URL placeholder]";
+
+    const ROLES = [
+      {
+        id: "java",
+        title: "Java Developer",
+        level: "Fresher",
+        workModel: "Hybrid",
+        summary: "Build, test, and maintain backend features under mentorship as part of an engineering team.",
+        mustHave: [
+          "Core Java fundamentals (OOP, collections, exceptions)",
+          "Basic SQL and relational database queries",
+          "Basic Git / version control usage",
+          "Problem solving and writing simple clean functions",
+          "Clear written/verbal communication of technical ideas"
+        ],
+        niceToHave: [
+          "Spring Boot basics",
+          "REST API basics / JSON",
+          "JUnit / basic unit testing",
+          "Academic or personal Java project link"
+        ],
+        responsibilities: [
+          "Write and debug small Java modules with code review support.",
+          "Read specifications and ask clarifying questions early.",
+          "Update basic SQL queries and simple documentation.",
+          "Join team stand-ups and follow shared coding standards."
+        ]
+      },
+      {
+        id: "qa",
+        title: "QA Engineer",
+        level: "Entry Level",
+        workModel: "Hybrid",
+        summary: "Verify product quality by writing test cases, logging clear bugs, and supporting smooth releases.",
+        mustHave: [
+          "Software testing fundamentals (manual test cases, expected vs actual)",
+          "Clear bug reporting (steps to reproduce, basic severity)",
+          "Understanding of SDLC / STLC basics",
+          "Attention to detail and structured thinking",
+          "Clear written communication for team collaboration"
+        ],
+        niceToHave: [
+          "Basic SQL for data checks",
+          "Intro to API testing (e.g., Postman)",
+          "Basic test automation exposure (Selenium / Playwright)",
+          "Familiarity with bug trackers (Jira / GitHub Issues)"
+        ],
+        responsibilities: [
+          "Execute manual test cases against new features and fixes.",
+          "Write reproducible bug reports and verify resolved defects.",
+          "Maintain test checklists and regression notes.",
+          "Collaborate with developers and analysts to spot edge cases."
+        ]
+      },
+      {
+        id: "ba",
+        title: "Business Analyst",
+        level: "Fresher",
+        workModel: "Hybrid",
+        summary: "Gather requirements, map workflows, and support data-informed decisions across teams.",
+        mustHave: [
+          "Requirements gathering and structured note-taking",
+          "Spreadsheet basics (Excel / Google Sheets: formulas, filters, tables)",
+          "Process mapping and clear documentation (user stories or flowcharts)",
+          "Analytical problem solving and asking clarifying questions",
+          "Clear stakeholder communication (written & verbal)"
+        ],
+        niceToHave: [
+          "Basic SQL queries",
+          "Intro to BI / dashboard tools",
+          "Basic Agile / Scrum concepts",
+          "Simple wireframing exposure"
+        ],
+        responsibilities: [
+          "Support stakeholder workshops and capture clear requirements.",
+          "Draft user stories, acceptance criteria, and simple flowcharts.",
+          "Organize spreadsheet data and prepare basic summary reports.",
+          "Track open questions and help teams verify feature fit."
+        ]
+      }
+    ];
+
+    const FAQS = [
+      {
+        q: "How does the hybrid work model work?",
+        a: "All three roles follow a hybrid model. Office location is [office location], in-office days are [days in office per week], remote days are [remote days per week], and core hours are [core working hours placeholder]."
+      },
+      {
+        q: "Do I need to submit a photo or personal details like age or gender?",
+        a: "No. We never ask for a photo, age, date of birth, gender, marital status, or origin anywhere in our form, spreadsheet, or dashboard."
+      },
+      {
+        q: "How are applications scored during initial screening?",
+        a: "Step 2 checks must-have skills only on a 0–5 rubric. Nice-to-have skills are not scored in initial screening. Any automated match score is advice only—a human decides."
+      },
+      {
+        q: "What are the 6 hiring steps and how long do they take?",
+        a: "1 Apply, 2 Structured resume screening, 3 Skills assessment, 4 Structured interview (2 interviewers, shared scoring guide), 5 Decision meeting, 6 Offer and feedback. Total target time-to-hire: [total days placeholder]."
+      },
+      {
+        q: "What is the salary range and benefits package?",
+        a: "Compensation and benefits are unconfirmed: [salary range placeholder] and [benefits package placeholder]. Contact [HR Contact Name placeholder] for confirmed updates."
+      },
+      {
+        q: "How do I know my application was received?",
+        a: "After you submit the Google Form, an automatic acknowledgement email sends your Candidate ID (e.g., TB-2026-0001) and submission timestamp. Check spam if needed or contact [hr-contact@placeholder.invalid]."
+      },
+      {
+        q: "Can Ask HR tell me my resume or interview score?",
+        a: "No. Ask HR never shares candidate scores. Please reach out to [HR Contact Name placeholder] at [hr-contact@placeholder.invalid] for process questions."
+      },
+      {
+        q: "How do I request accommodations or handle a sensitive issue?",
+        a: "Health/accommodation requests, complaints, harassment, pay disputes, legal questions, data rights, discipline, and crisis messages are handled directly by a human. Use the 'Talk to a person' button inside Ask HR."
+      }
+    ];
+
+    const rolesGrid = document.getElementById("rolesGrid");
+    const faqList = document.getElementById("faqList");
+    const jdModal = document.getElementById("jdModal");
+    const jdTitle = document.getElementById("jdTitle");
+    const jdMeta = document.getElementById("jdMeta");
+    const jdBody = document.getElementById("jdBody");
+    const jdApplyBtn = document.getElementById("jdApplyBtn");
+    const formModal = document.getElementById("formModal");
+    const selectedRoleLabel = document.getElementById("selectedRoleLabel");
+
+    let activeRoleTitle = "Any open role";
+
+    function triggerApply(roleTitle) {
+      activeRoleTitle = roleTitle || "Any open role";
+      if (GOOGLE_FORM_URL.startsWith("https://")) {
+        window.open(GOOGLE_FORM_URL, "_blank", "noopener,noreferrer");
+        return;
+      }
+      selectedRoleLabel.textContent = activeRoleTitle;
+      formModal.classList.add("open");
+    }
+
+    function openJD(role) {
+      activeRoleTitle = `${role.title} (${role.level})`;
+      jdTitle.textContent = activeRoleTitle;
+      jdMeta.innerHTML = `
+        <span class="chip">${role.workModel}</span>
+        <span class="chip chip-gray">Level: ${role.level}</span>
+        <span class="ph">[salary range placeholder]</span>
+        <span class="ph">[start date placeholder]</span>
+      `;
+      jdBody.innerHTML = `
+        <p style="margin:0; font-size:0.95rem; color:var(--muted);">${role.summary}</p>
+        <div class="jd-box">
+          <h3>Must-Have Skills (Scored 0–5 — Advice Only; Human Decides)</h3>
+          <ul>${role.mustHave.map(s => `<li>${s}</li>`).join("")}</ul>
+        </div>
+        <div class="jd-box">
+          <h3>Nice-to-Have Skills (Not Scored in Initial Screening)</h3>
+          <ul>${role.niceToHave.map(s => `<li>${s}</li>`).join("")}</ul>
+        </div>
+        <div class="jd-box">
+          <h3>Responsibilities</h3>
+          <ul>${role.responsibilities.map(s => `<li>${s}</li>`).join("")}</ul>
+        </div>
+        <div class="jd-box">
+          <h3>Hiring Steps</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--muted);">
+            1 Apply → 2 Structured resume screening → 3 Skills assessment → 4 Structured interview (2 interviewers, scoring guide) → 5 Decision meeting → 6 Offer and feedback.
+          </p>
+        </div>
+      `;
+      jdModal.classList.add("open");
+    }
+
+    ROLES.forEach(role => {
+      const card = document.createElement("article");
+      card.className = "role-card";
+      card.innerHTML = `
+        <div class="role-meta">
+          <span class="chip">${role.level}</span>
+          <span class="chip chip-gray">${role.workModel}</span>
+        </div>
+        <h3>${role.title}</h3>
+        <p class="summary">${role.summary}</p>
+        <div style="font-size:0.84rem; color:var(--muted);">
+          Salary: <span class="ph">[placeholder]</span> · Location: <span class="ph">[placeholder]</span>
+        </div>
+        <div>
+          <strong style="font-size:0.82rem; color:var(--primary-dark); text-transform:uppercase; letter-spacing:0.03em;">Key Must-Have Skills</strong>
+          <ul class="skill-preview">
+            ${role.mustHave.slice(0, 3).map(s => `<li>${s}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="role-footer">
+          <button class="btn btn-secondary btn-sm" type="button" data-jd="${role.id}">View Full JD</button>
+          <button class="btn btn-primary btn-sm" type="button" data-apply="${role.id}">Apply Now</button>
+        </div>
+      `;
+      rolesGrid.appendChild(card);
+    });
+
+    FAQS.forEach((item, idx) => {
+      const el = document.createElement("details");
+      el.className = "faq-item";
+      if (idx === 0) el.open = true;
+      el.innerHTML = `
+        <summary>${item.q}</summary>
+        <div class="faq-answer">${item.a}</div>
+      `;
+      faqList.appendChild(el);
+    });
+
+    rolesGrid.addEventListener("click", (e) => {
+      const jdBtn = e.target.closest("[data-jd]");
+      const applyBtn = e.target.closest("[data-apply]");
+      if (jdBtn) {
+        const role = ROLES.find(r => r.id === jdBtn.dataset.jd);
+        if (role) openJD(role);
+      } else if (applyBtn) {
+        const role = ROLES.find(r => r.id === applyBtn.dataset.apply);
+        if (role) triggerApply(`${role.title} (${role.level})`);
+      }
+    });
+
+    jdApplyBtn.addEventListener("click", () => {
+      jdModal.classList.remove("open");
+      triggerApply(activeRoleTitle);
+    });
+    document.getElementById("mobileApplyBtn").addEventListener("click", () => triggerApply("Any open role"));
+    document.getElementById("jdClose").addEventListener("click", () => jdModal.classList.remove("open"));
+    document.getElementById("formModalClose").addEventListener("click", () => formModal.classList.remove("open"));
+    document.getElementById("formModalOk").addEventListener("click", () => formModal.classList.remove("open"));
+
+    [jdModal, formModal].forEach(modal => {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.classList.remove("open");
+      });
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        jdModal.classList.remove("open");
+        formModal.classList.remove("open");
+      }
+    });
+  </script>
+</body>
+</html>
