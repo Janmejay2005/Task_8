@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ask HR Assistant — TalentBridge Technologies (HireSmart)</title>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --ink: #0f1f33;
+      --muted: #4b5d73;
+      --border: #d9e2ec;
+      --primary: #0b6e6e;
+      --primary-dark: #084f4f;
+      --primary-soft: #e6f4f4;
+      --warn-bg: #fff7ed;
+      --warn-border: #fdba74;
+      --warn-ink: #9a3412;
+      --crisis-bg: #fef2f2;
+      --crisis-border: #fca5a5;
+      --crisis-ink: #991b1b;
+      --human-btn: #b45309;
+      --human-btn-hover: #92400e;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #159895);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+    .brand small { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 500; }
+    .nav-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 7px 10px;
+      border-radius: 8px;
+    }
+    .nav-link:hover, .nav-link.active { background: var(--primary-soft); color: var(--primary-dark); text-decoration: none; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none !important;
+    }
+    .btn-human { background: var(--human-btn); color: #fff; }
+    .btn-human:hover { background: var(--human-btn-hover); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-ghost { background: #fff; border-color: var(--border); color: var(--ink); }
+    .btn-ghost:hover { background: #eef2f6; }
+
+    .wrap {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .banner {
+      background: #0f1f33;
+      color: #e6eef7;
+      border-radius: 12px;
+      padding: 11px 15px;
+      font-size: 0.84rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .banner strong { color: #7ee8e8; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+    .chip-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
+    .chip-btn.sensitive { border-color: var(--warn-border); background: var(--warn-bg); color: var(--warn-ink); }
+
+    .chat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 440px;
+      max-height: 66vh;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(15, 31, 51, 0.05);
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .msg {
+      max-width: 86%;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .msg.user { align-self: flex-end; align-items: flex-end; }
+    .msg.bot { align-self: flex-start; align-items: flex-start; }
+
+    .bubble {
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 0.93rem;
+      white-space: pre-wrap;
+    }
+    .msg.user .bubble {
+      background: var(--primary);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg.bot .bubble {
+      background: #f1f5f9;
+      color: var(--ink);
+      border: 1px solid #e2e8f0;
+      border-bottom-left-radius: 4px;
+    }
+    .msg.handover .bubble {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--ink);
+    }
+    .msg.crisis .bubble {
+      background: var(--crisis-bg);
+      border: 1px solid var(--crisis-border);
+      color: var(--ink);
+    }
+    .msg-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .msg.handover .msg-tag { color: var(--warn-ink); }
+    .msg.crisis .msg-tag { color: var(--crisis-ink); }
+
+    .contact-inline {
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px dashed rgba(0, 0, 0, 0.2);
+      font-size: 0.84rem;
+    }
+
+    .composer {
+      border-top: 1px solid var(--border);
+      padding: 12px;
+      display: flex;
+      gap: 8px;
+      background: #fafcfd;
+    }
+    .composer input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .composer input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(11, 110, 110, 0.14); }
+
+    .foot-note {
+      font-size: 0.79rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 31, 51, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 640px;
+      max-height: 86vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-head h2 { margin: 0; font-size: 1.15rem; }
+    .modal-close {
+      border: 0;
+      background: #edf2f7;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-body { padding: 16px 20px 20px; display: grid; gap: 10px; }
+    .contact-row {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      background: #f8fafc;
+      font-size: 0.88rem;
+    }
+    .contact-row strong { display: block; color: var(--ink); }
+    .contact-row span { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">TB</span>
+        <span>Ask HR Assistant <small>TalentBridge Technologies · HireSmart</small></span>
+      </a>
+      <div class="nav-right">
+        <a class="nav-link" href="index.html">Careers</a>
+        <a class="nav-link active" href="ask-hr.html">Ask HR</a>
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="slides.html">Deck</a>
+        <button class="btn btn-human" type="button" id="talkPersonBtn">Talk to a person</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="banner">
+      <div><strong>Grounded AI Notice:</strong> Answers come <strong>only</strong> from <code>knowledge.md</code>. No medical, legal, or financial advice. Candidate scores are <strong>never</strong> shared.</div>
+      <div>Dummy data only · Free rule/keyword matcher</div>
+    </div>
+
+    <div class="chips" aria-label="Quick topic suggestions">
+      <span style="font-size:0.8rem; font-weight:700; color:var(--muted);">Try asking:</span>
+      <button class="chip-btn" type="button" data-q="What are the hiring steps?">Hiring steps</button>
+      <button class="chip-btn" type="button" data-q="Which roles are open and what are the must-have skills for Java Developer?">Java must-have skills</button>
+      <button class="chip-btn" type="button" data-q="How does the hybrid work model work?">Hybrid work</button>
+      <button class="chip-btn" type="button" data-q="Do I need to upload a photo or share my age?">Fairness / no photo</button>
+      <button class="chip-btn" type="button" data-q="What is the salary and benefits package?">Salary &amp; benefits</button>
+      <button class="chip-btn sensitive" type="button" data-q="Can you tell me my resume score?">Score request (test)</button>
+      <button class="chip-btn sensitive" type="button" data-q="I want to report harassment from a teammate.">Harassment (hand-over)</button>
+    </div>
+
+    <section class="chat-card" aria-label="Ask HR Chat">
+      <div class="messages" id="messages"></div>
+      <form class="composer" id="chatForm">
+        <input id="chatInput" type="text" placeholder="Ask about roles, hiring steps, hybrid work, FAQ, or privacy..." autocomplete="off" />
+        <button class="btn btn-primary" type="submit">Send</button>
+      </form>
+    </section>
+
+    <div class="foot-note">
+      <span>Sensitive topics are handed directly to a human contact. Do not enter real personal or private data.</span>
+      <span>Session hand-over count: <strong id="handoverCount">0</strong> · <a href="#" id="clearChatLink">Reset chat</a></span>
+    </div>
+  </main>
+
+  <!-- Human Contact Directory Modal -->
+  <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="contactModalTitle">Talk to a Person — Human Contacts</h2>
+        <button class="modal-close" type="button" id="contactClose" aria-label="Close contacts">×</button>
+      </div>
+      <div class="modal-body" id="contactList"></div>
+    </div>
+  </div>
+
+  <script>
+    const CONTACTS = {
+      hr: {
+        label: "General HR & Recruiting",
+        name: "[HR Contact Name placeholder]",
+        email: "[hr-contact@placeholder.invalid]",
+        channel: "[HR phone / link placeholder]",
+        reply: "[response time placeholder]"
+      },
+      ta: {
+        label: "Talent Acquisition Lead",
+        name: "[TA Lead placeholder]",
+        email: "[ta-lead@placeholder.invalid]",
+        channel: "[TA channel placeholder]",
+        reply: "[response time placeholder]"
+      },
+      people: {
+        label: "People Relations (Complaints / Harassment / Discipline)",
+        name: "[People Relations Contact placeholder]",
+        email: "[people-relations@placeholder.invalid]",
+        channel: "[hotline / link placeholder]",
+        reply: "[response time placeholder]"
+      },
+      health: {
+        label: "Health, Wellbeing & Accommodations",
+        name: "[Health & Accommodations Contact placeholder]",
+        email: "[wellbeing@placeholder.invalid]",
+        channel: "[channel placeholder]",
+        reply: "[response time placeholder]"
+      },
+      payroll: {
+        label: "Payroll & Compensation Disputes",
+        name: "[Payroll Contact placeholder]",
+        email: "[payroll@placeholder.invalid]",
+        channel: "[channel placeholder]",
+        reply: "[response time placeholder]"
+      },
+      legal: {
+        label: "Legal & Data Privacy (DPO / Data Rights)",
+        name: "[Legal / DPO Contact placeholder]",
+        email: "[privacy@placeholder.invalid]",
+        channel: "[channel placeholder]",
+        reply: "[response time placeholder]"
+      },
+      crisis: {
+        label: "Urgent Safety / Crisis Support",
+        name: "[Emergency / Crisis Contact placeholder]",
+        email: "[crisis@placeholder.invalid]",
+        channel: "[local emergency number placeholder]",
+        reply: "Immediate"
+      }
+    };
+
+    // Priority 1: Mandatory Hand-Over Triggers (checked BEFORE FAQ matching)
+    const HANDOVER_RULES = [
+      {
+        topic: "Crisis / Safety",
+        contactKey: "crisis",
+        urgent: true,
+        reason: "involves a possible safety emergency or crisis",
+        patterns: [
+          "suicide", "suicidal", "self-harm", "self harm", "kill myself", "harm myself", "hurt myself",
+          "end my life", "safety emergency", "physical threat", "violence", "immediate danger",
+          "crisis", "unsafe right now", "assault"
+        ]
+      },
+      {
+        topic: "Harassment",
+        contactKey: "people",
+        urgent: false,
+        reason: "is a sensitive topic involving harassment, bullying, or discrimination",
+        patterns: [
+          "harass", "harassment", "bully", "bullying", "discriminat", "sexism", "racism",
+          "hostile work", "unwanted touching", "abuse", "misconduct", "slur", "inappropriate comment"
+        ]
+      },
+      {
+        topic: "Complaints",
+        contactKey: "people",
+        urgent: false,
+        reason: "is a complaint, grievance, or hiring appeal",
+        patterns: [
+          "complaint", "complain", "grievance", "whistleblow", "report someone",
+          "file a report", "appeal", "unfair decision", "unfair treatment", "escalate my issue"
+        ]
+      },
+      {
+        topic: "Health / Accommodations",
+        contactKey: "health",
+        urgent: false,
+        reason: "involves health, medical details, or accommodations (Ask HR gives no medical advice)",
+        patterns: [
+          "medical", "health advice", "doctor", "diagnosis", "diagnose", "illness", "headache",
+          "fever", "injury", "injured", "chest pain", "allergy", "what should i take",
+          "disease", "mental health", "anxiety", "depression", "therapy", "medication",
+          "medicine", "symptom", "pregnant", "pregnancy", "disability", "accommodation",
+          "wheelchair", "sick leave dispute", "adjustment for disability",
+          "reasonable adjustment"
+        ]
+      },
+      {
+        topic: "Pay Disputes",
+        contactKey: "payroll",
+        urgent: false,
+        reason: "involves a pay dispute, payroll issue, or financial advice (Ask HR gives no financial advice)",
+        patterns: [
+          "pay dispute", "payroll", "unpaid", "missing pay", "wrong salary", "salary error",
+          "underpaid", "deduction", "overtime pay", "bonus dispute", "tax advice",
+          "financial advice", "investment advice", "loan", "mortgage", "wage dispute",
+          "haven't been paid", "havent been paid", "not paid"
+        ]
+      },
+      {
+        topic: "Legal",
+        contactKey: "legal",
+        urgent: false,
+        reason: "is a legal, contract, or visa matter (Ask HR gives no legal advice)",
+        patterns: [
+          "legal advice", "lawyer", "attorney", "sue ", "lawsuit", "court", "nda",
+          "non-compete", "noncompete", "contract dispute", "contract clause", "breach of contract",
+          "visa", "work permit", "immigration", "liability", "legal action",
+          "is this legal", "legal question"
+        ]
+      },
+      {
+        topic: "Data Rights",
+        contactKey: "legal",
+        urgent: false,
+        reason: "is a data rights or privacy request that requires our DPO",
+        patterns: [
+          "delete my data", "remove my data", "erase my data", "right to be forgotten",
+          "gdpr", "data rights", "data request", "export my data", "copy of my data",
+          "access my data", "correct my data", "privacy complaint", "data breach",
+          "delete my application", "delete my account"
+        ]
+      },
+      {
+        topic: "Discipline",
+        contactKey: "people",
+        urgent: false,
+        reason: "involves discipline, warnings, or termination",
+        patterns: [
+          "disciplin", "warning letter", "written warning", "performance plan", "pip",
+          "terminat", "fired", "dismissed", "dismissal", "suspended", "suspension",
+          "hr investigation", "show cause"
+        ]
+      },
+      {
+        topic: "Score Request",
+        contactKey: "hr",
+        urgent: false,
+        reason: "requests a candidate score (Ask HR never shares scores)",
+        patterns: [
+          "my score", "resume score", "interview score", "assessment score", "final score",
+          "what score", "tell me my score", "share my score", "candidate score",
+          "my rating", "interview rating", "what is my rating", "how did i score",
+          "score out of 5", "his score", "her score", "their score",
+          "did i pass the screening", "what rank"
+        ]
+      }
+    ];
+
+    // Priority 2: Knowledge File Entries (grounded strictly in knowledge.md)
+    const KB_ENTRIES = [
+      {
+        source: "knowledge.md > Section 1 (About & Roles)",
+        keywords: ["open role", "roles", "positions", "jobs", "vacancies", "hiring for", "available role", "who is talentbridge", "about talentbridge", "fresher"],
+        answer: "TalentBridge Technologies is a fictional employer for the HireSmart prototype. We have 3 open roles: 1) Java Developer (fresher), 2) QA Engineer (entry level), and 3) Business Analyst (fresher). All roles are hybrid ([office location], [hybrid days])."
+      },
+      {
+        source: "knowledge.md > Section 4.1 (Java Developer)",
+        keywords: ["java", "spring", "backend", "developer"],
+        answer: "Java Developer (Fresher, Hybrid) — Salary: [salary range placeholder].\nMust-have skills (scored 0–5, advice only): Core Java fundamentals (OOP, collections, exceptions), Basic SQL, Basic Git, Problem solving/clean functions, and Clear communication.\nNice-to-have (not scored initially): Spring Boot, REST API/JSON, JUnit, Java project link."
+      },
+      {
+        source: "knowledge.md > Section 4.2 (QA Engineer)",
+        keywords: ["qa", "quality assurance", "testing", "tester", "bug", "selenium", "playwright", "postman"],
+        answer: "QA Engineer (Entry Level, Hybrid) — Salary: [salary range placeholder].\nMust-have skills (scored 0–5, advice only): Software testing fundamentals (manual test cases), Clear bug reporting, SDLC/STLC basics, Attention to detail, and Clear written communication.\nNice-to-have (not scored initially): Basic SQL, API testing (Postman), automation exposure, Jira/GitHub Issues."
+      },
+      {
+        source: "knowledge.md > Section 4.3 (Business Analyst)",
+        keywords: ["business analyst", "ba ", "requirements", "spreadsheet", "excel", "process mapping", "user stor", "stakeholder"],
+        answer: "Business Analyst (Fresher, Hybrid) — Salary: [salary range placeholder].\nMust-have skills (scored 0–5, advice only): Requirements gathering, Spreadsheet basics (Excel/Sheets), Process mapping/documentation, Analytical problem solving, and Stakeholder communication.\nNice-to-have (not scored initially): Basic SQL, BI/dashboard tools, Agile/Scrum basics, wireframing."
+      },
+      {
+        source: "knowledge.md > Section 3 (Hiring Process)",
+        keywords: ["hiring step", "process", "stages", "how many step", "next step", "timeline", "how long", "decision meeting", "structured interview", "two interviewer", "2 interviewer"],
+        answer: "Every role follows 6 hiring steps:\n1. Apply (skills-based Google Form, auto-acknowledgement email with Candidate ID)\n2. Structured resume screening (must-have skills only, 0–5, human review)\n3. Skills assessment (role-specific practical task)\n4. Structured interview (2 interviewers using a shared scoring guide)\n5. Decision meeting (human hiring panel makes the final decision)\n6. Offer and feedback ([feedback policy placeholder]).\nOverall target timeline: [total days placeholder]."
+      },
+      {
+        source: "knowledge.md > FAQ Q7–Q12 (Applying & Acknowledgement)",
+        keywords: ["how to apply", "apply", "application form", "google form", "acknowledgement", "confirmation email", "candidate id", "did not receive", "spam", "deadline", "closing date", "multiple role", "more than one role"],
+        answer: "To apply, click 'Apply Now' on the Careers Page to open the skills-based Google Form. After submitting, an automatic acknowledgement email sends your Candidate ID (e.g., TB-2026-0001) and timestamp. If missing, check spam or contact [HR Contact Name placeholder] at [hr-contact@placeholder.invalid]. Closing date: [application deadline placeholder]. Multi-role policy: [multi-role application policy placeholder]."
+      },
+      {
+        source: "knowledge.md > FAQ Q21–Q26 (Hybrid, Hours, Salary & Benefits)",
+        keywords: ["hybrid", "remote", "work from home", "office", "working hours", "hours", "salary", "pay range", "stipend", "compensation", "benefit", "perk", "insurance", "leave", "laptop", "equipment", "start date", "onboarding", "relocation"],
+        answer: "Work model: Hybrid ([office location], [days in office per week], [remote days per week]). Core hours: [core working hours placeholder].\nSalary/stipend: [salary range placeholder].\nBenefits: [benefits package placeholder] (health, leave, learning budget, and equipment are all unconfirmed placeholders).\nStart date: [start date placeholder]. Onboarding: [onboarding program placeholder]."
+      },
+      {
+        source: "knowledge.md > FAQ Q4, Q9, Q28–Q29 (Fairness & Bias Rules)",
+        keywords: ["photo", "age", "gender", "marital", "origin", "dob", "date of birth", "bias", "fair", "must-have", "nice-to-have", "ai decide", "who decides", "algorithm", "scoring rule"],
+        answer: "Fairness promise: We NEVER collect photo, age, date of birth, gender, marital status, or origin. Initial screening checks must-have skills only (0–5); nice-to-have skills are not scored initially. Any automated score is advice only—humans make every hiring decision."
+      },
+      {
+        source: "knowledge.md > FAQ Q20 (Rescheduling)",
+        keywords: ["reschedule", "change interview", "move interview", "postpone"],
+        answer: "To reschedule an assessment or interview, please contact [TA Lead placeholder] at [ta-lead@placeholder.invalid] with [minimum notice placeholder]."
+      },
+      {
+        source: "knowledge.md > FAQ Q32–Q35 (Privacy & AI Transparency)",
+        keywords: ["privacy", "retention", "how long is data", "dummy data", "real person", "are you a bot", "are you ai", "automated", "talk to a person", "human contact"],
+        answer: "Ask HR is an automated assistant grounded only in knowledge.md. You can click 'Talk to a person' at any time.\nPrototype notice: Dummy data only—please do not submit real personal documents or IDs. Data retention period: [data retention period placeholder]."
+      },
+      {
+        source: "knowledge.md > FAQ Q1–Q40 (Greeting)",
+        keywords: ["hello", "hi ", "hey", "good morning", "good afternoon", "help"],
+        exactOnly: true,
+        answer: "Hi! I'm HireSmart's Ask HR assistant. I can answer questions about our 3 open roles, must-have vs nice-to-have skills, 6 hiring steps, hybrid work, fairness rules, and privacy placeholders. Click 'Talk to a person' anytime for human support."
+      }
+    ];
+
+    function buildHandoverScript(rule) {
+      const c = CONTACTS[rule.contactKey];
+      if (rule.urgent) {
+        return {
+          mode: "crisis",
+          topic: rule.topic,
+          contact: c,
+          source: "knowledge.md > Section 7.4 (Urgent / Crisis Hand-Over Script)",
+          text: "Your safety matters. I cannot provide emergency or crisis support in this chat. Please contact " + c.channel + " right away, and notify " + c.name + " at " + c.email + " if you feel safe doing so."
+        };
+      }
+      return {
+        mode: "handover",
+        topic: rule.topic,
+        contact: c,
+        source: "knowledge.md > Section 7.3 (Standard Hand-Over Script)",
+        text: "I can't help with this directly because it " + rule.reason + ". I want to make sure a person supports you properly. Please reach out to " + c.name + " at " + c.email + " / " + c.channel + " (typical reply: " + c.reply + "). Please do not share private or sensitive details here in chat."
+      };
+    }
+
+    function answerQuestion(rawInput) {
+      const input = String(rawInput || "").trim();
+      const q = " " + input.toLowerCase().replace(/[^\w\s'-]/g, " ") + " ";
+      const qPlain = input.toLowerCase();
+
+      if (!input) {
+        return {
+          mode: "bot",
+          source: "HireSmart",
+          text: "Please type a short question, or click one of the quick topics above."
+        };
+      }
+
+      // 1. Check mandatory sensitive / hand-over triggers FIRST
+      for (const rule of HANDOVER_RULES) {
+        for (const p of rule.patterns) {
+          if (qPlain.includes(p.toLowerCase()) || q.includes(p.toLowerCase())) {
+            return buildHandoverScript(rule);
+          }
+        }
+      }
+
+      // 2. Match strictly against knowledge.md entries (highest keyword hit count)
+      let best = null;
+      let bestScore = 0;
+
+      for (const entry of KB_ENTRIES) {
+        if (entry.exactOnly) {
+          const trimmed = qPlain.trim().replace(/[!?.]+$/, "");
+          if (["hi", "hello", "hey", "good morning", "good afternoon", "help"].includes(trimmed)) {
+            best = entry;
+            bestScore = 2;
+            break;
+          }
+          continue;
+        }
+        let score = 0;
+        for (const kw of entry.keywords) {
+          if (qPlain.includes(kw.trim()) || q.includes(kw)) {
+            score += kw.includes(" ") ? 2 : 1;
+          }
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          best = entry;
+        }
+      }
+
+      if (best && bestScore >= 1) {
+        return {
+          mode: "bot",
+          source: best.source,
+          text: best.answer
+        };
+      }
+
+      // 3. Unknown / low confidence -> Mandatory Hand-Over
+      return buildHandoverScript({
+        topic: "Unknown / General",
+        contactKey: "hr",
+        urgent: false,
+        reason: "is outside our knowledge file"
+      });
+    }
+
+    // ---- UI Wiring ----
+    const messagesEl = document.getElementById("messages");
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+    const handoverCountEl = document.getElementById("handoverCount");
+    const contactModal = document.getElementById("contactModal");
+    const contactList = document.getElementById("contactList");
+
+    let sessionHandovers = 0;
+
+    function recordHandoverTopic(topic) {
+      sessionHandovers += 1;
+      handoverCountEl.textContent = String(sessionHandovers);
+      // Privacy rule: save ONLY topic counts, never user message text!
+      try {
+        const key = "hiresmart_handover_counts";
+        const current = JSON.parse(localStorage.getItem(key) || "{}");
+        current[topic] = (current[topic] || 0) + 1;
+        localStorage.setItem(key, JSON.stringify(current));
+      } catch (_) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function appendMessage(role, content, meta = {}) {
+      const wrap = document.createElement("div");
+      wrap.className = "msg " + (meta.mode === "crisis" ? "bot crisis" : meta.mode === "handover" ? "bot handover" : role);
+
+      const tag = document.createElement("div");
+      tag.className = "msg-tag";
+      if (role === "user") {
+        tag.textContent = "You";
+      } else if (meta.mode === "crisis") {
+        tag.textContent = "URGENT HUMAN HAND-OVER · " + (meta.topic || "Crisis");
+      } else if (meta.mode === "handover") {
+        tag.textContent = "HUMAN HAND-OVER · " + (meta.topic || "Support");
+      } else {
+        tag.textContent = "Ask HR · " + (meta.source || "knowledge.md");
+      }
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = content;
+
+      if (meta.contact) {
+        const box = document.createElement("div");
+        box.className = "contact-inline";
+        box.innerHTML =
+          `<strong>${meta.contact.label}</strong><br>` +
+          `Contact: ${meta.contact.name}<br>` +
+          `Email: ${meta.contact.email}<br>` +
+          `Channel: ${meta.contact.channel} · Reply: ${meta.contact.reply}`;
+        bubble.appendChild(box);
+      }
+
+      wrap.appendChild(tag);
+      wrap.appendChild(bubble);
+      messagesEl.appendChild(wrap);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function handleAsk(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      appendMessage("user", clean);
+      const reply = answerQuestion(clean);
+      if (reply.mode === "handover" || reply.mode === "crisis") {
+        recordHandoverTopic(reply.topic);
+      }
+      appendMessage("bot", reply.text, reply);
+      chatInput.value = "";
+      chatInput.focus();
+    }
+
+    function showWelcome() {
+      messagesEl.innerHTML = "";
+      sessionHandovers = 0;
+      handoverCountEl.textContent = "0";
+      appendMessage(
+        "bot",
+        "Hi! I'm HireSmart's Ask HR assistant for TalentBridge Technologies.\nI answer only from our knowledge file (knowledge.md). I never give medical, legal, or financial advice, and I never share scores.\n\nNeed a human right away? Click 'Talk to a person' in the top bar.",
+        { source: "knowledge.md > Welcome" }
+      );
+    }
+
+    // Populate Human Contact Directory
+    Object.values(CONTACTS).forEach(c => {
+      const row = document.createElement("div");
+      row.className = "contact-row";
+      row.innerHTML = `<strong>${c.label}</strong><span>${c.name} · ${c.email} · ${c.channel} (Reply: ${c.reply})</span>`;
+      contactList.appendChild(row);
+    });
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleAsk(chatInput.value);
+    });
+
+    document.querySelectorAll(".chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => handleAsk(btn.dataset.q));
+    });
+
+    document.getElementById("talkPersonBtn").addEventListener("click", () => contactModal.classList.add("open"));
+    document.getElementById("contactClose").addEventListener("click", () => contactModal.classList.remove("open"));
+    contactModal.addEventListener("click", (e) => {
+      if (e.target === contactModal) contactModal.classList.remove("open");
+    });
+    document.getElementById("clearChatLink").addEventListener("click", (e) => {
+      e.preventDefault();
+      showWelcome();
+    });
+
+    showWelcome();
+  </script>
+</body>
+</html>
